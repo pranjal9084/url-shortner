@@ -2,6 +2,8 @@ package com.url.shortener.models;
 
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.ToString;
 
 import java.time.LocalDateTime;
 
@@ -15,5 +17,7 @@ public class ClickEvent {
 
     @ManyToOne
     @JoinColumn(name = "url_mapping_id")
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
     private UrlMapping urlMapping;
 }
