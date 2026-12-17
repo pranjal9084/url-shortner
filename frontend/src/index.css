@@ -17,6 +17,11 @@
     outline: 3px solid #2563eb;
     outline-offset: 2px;
   }
+
+  input::-ms-reveal,
+  input::-ms-clear {
+    display: none;
+  }
 }
 
 .visually-hidden:where(:not(:focus-within, :active)) {

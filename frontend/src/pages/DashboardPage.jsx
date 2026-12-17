@@ -229,7 +229,7 @@ export default function DashboardPage() {
             </label>
             <div className="relative">
               <Search
-                className="pointer-events-none absolute inset-bs-1/2 inset-is-3 size-4 -translate-y-1/2 text-slate-400"
+                className="pointer-events-none absolute top-1/2 start-3 size-4 -translate-y-1/2 text-slate-400"
                 aria-hidden="true"
               />
               <input

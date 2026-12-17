@@ -34,7 +34,7 @@ export function ToastProvider({ children }) {
 
       {toast && (
         <div
-          className="fixed inset-be-4 inset-ie-4 z-50 flex max-w-sm items-center gap-3 rounded-xl border px-4 py-3 shadow-lg transition-all"
+          className="fixed bottom-4 end-4 z-50 flex max-w-sm items-center gap-3 rounded-xl border px-4 py-3 shadow-lg transition-all"
           style={{
             backgroundColor: toast.type === 'error' ? '#fef2f2' : '#f0fdf4',
             borderColor: toast.type === 'error' ? '#fecaca' : '#bbf7d0',

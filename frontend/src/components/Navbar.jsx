@@ -22,7 +22,7 @@ export default function Navbar() {
     }`;
 
   return (
-    <header className="sticky inset-bs-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur-md">
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
@@ -54,7 +54,7 @@ export default function Navbar() {
           aria-label="Primary"
           className={`${
             menuOpen ? 'flex' : 'hidden'
-          } absolute inset-x-0 inset-bs-full flex-col gap-2 border-b border-slate-200 bg-white px-4 py-4 shadow-md md:static md:flex md:flex-row md:items-center md:border-0 md:bg-transparent md:p-0 md:shadow-none`}
+          } absolute inset-x-0 top-full flex-col gap-2 border-b border-slate-200 bg-white px-4 py-4 shadow-md md:static md:flex md:flex-row md:items-center md:border-0 md:bg-transparent md:p-0 md:shadow-none`}
         >
           <ul className="flex flex-col gap-1 md:flex-row md:items-center">
             <li>
