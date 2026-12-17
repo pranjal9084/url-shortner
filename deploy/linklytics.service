@@ -1,0 +1,19 @@
+[Unit]
+Description=Linklytics URL shortener
+After=network.target mysql.service
+Wants=mysql.service
+
+[Service]
+User=linklytics
+WorkingDirectory=/opt/linklytics
+EnvironmentFile=/etc/linklytics.env
+ExecStart=/usr/bin/java -Xms128m -Xmx512m -jar /opt/linklytics/app.jar
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,3 +1,4 @@
+import { BACKEND_URL } from '../api/api';
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, BarChart3, Globe, ShieldCheck, Zap } from 'lucide-react';
@@ -96,7 +97,7 @@ export default function LandingPage() {
                 <div>
                   <p className="text-xs font-medium text-blue-700">Shortened Link</p>
                   <p className="mt-0.5 font-mono text-sm font-bold text-blue-900">
-                    http://localhost:8080/aB9xK2mP
+                    {BACKEND_URL}/aB9xK2mP
                   </p>
                 </div>
                 <span className="rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-blue-700 shadow-xs">

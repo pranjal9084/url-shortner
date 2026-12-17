@@ -100,12 +100,15 @@ GRANT ALL PRIVILEGES ON linklytics.* TO 'linklytics_user'@'localhost';
 Configure the Spring Boot datasource using environment variables. Example for PowerShell:
 
 ```powershell
-$env:SPRING_DATASOURCE_URL="jdbc:mysql://localhost:3306/linklytics"
-$env:SPRING_DATASOURCE_USERNAME="linklytics_user"
-$env:SPRING_DATASOURCE_PASSWORD="REPLACE_WITH_PASSWORD"
+$env:DB_URL="jdbc:mysql://localhost:3306/linklytics"
+$env:DB_USERNAME="linklytics_user"
+$env:DB_PASSWORD="REPLACE_WITH_PASSWORD"
+$key = New-Object byte[] 64
+[Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($key)
+$env:JWT_SECRET = [Convert]::ToBase64String($key)
 ```
 
-Check the application's existing configuration for the JWT secret, schema initialization and frontend origin settings. Supply a strong JWT secret using the property expected by the application. Never commit credentials or secrets.
+Keep the Base64 signing key private. Generating a new one invalidates existing tokens. Set the same variables in your IDE if launching there.
 
 ### 3. Run the backend
 
@@ -136,27 +139,9 @@ npm run
 
 Use the development script listed by `npm run` (typically `npm run dev` for Vite or `npm start` for Create React App). Open the URL printed by the development server. Ensure the frontend API base URL points to the backend and the backend permits the local frontend origin if required.
 
-## AWS deployment plan
+## AWS deployment
 
-The following is a proposed low-cost deployment, not a claim that the application is already hosted.
-
-```mermaid
-flowchart TD
-    U[Browser] -->|HTTPS| C[CloudFront]
-    C -->|Frontend assets| S[Private S3 bucket]
-    C -->|API and short links| N[Nginx on EC2]
-    N --> B[Spring Boot]
-    B --> D[(MySQL on EC2)]
-```
-
-- **EC2:** Run the Spring Boot JAR as a systemd service alongside MySQL and Nginx.
-- **S3:** Store the React production build in a private bucket.
-- **CloudFront:** Serve the frontend over HTTPS using Origin Access Control for S3; configure a separate backend origin with HTTPS for authenticated traffic.
-- **Routing:** Route actual API paths and short-link paths to the backend. Existing root-level short codes need an explicit routing strategy (for example, introduce `/r/` in both backend and frontend or use a suitable CloudFront behavior).
-- **Caching:** Disable caching for authenticated API responses and short-link redirects so visits reach the backend.
-- **Security:** Keep MySQL and Spring Boot ports private; restrict SSH and direct origin access; store credentials outside Git.
-- **Configuration:** Replace hardcoded `localhost` URLs with deployment-aware API and public short-link URLs. Configure SPA routing without swallowing backend errors.
-- **Cost:** Check AWS account credits, eligible instance types and billing alerts before provisioning. EC2, storage and public IP addresses can incur charges; Free Tier is not a permanent zero-cost guarantee.
+Follow the [Phase 1 EC2 guide](DEPLOYMENT.md) to run Nginx, React, Spring Boot and MySQL on one Ubuntu instance.
 
 ## Future improvements
 

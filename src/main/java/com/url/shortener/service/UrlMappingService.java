@@ -83,7 +83,7 @@ public class UrlMappingService {
                 shortUrl.append(SHORT_URL_CHARS.charAt(RANDOM.nextInt(SHORT_URL_CHARS.length())));
             }
             candidate = shortUrl.toString();
-        } while (urlMappingRepository.findByShortUrl(candidate) != null);
+        } while ("register".equalsIgnoreCase(candidate) || urlMappingRepository.findByShortUrl(candidate) != null);
         return candidate;
     }
 
